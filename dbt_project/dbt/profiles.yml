@@ -1,0 +1,11 @@
+default:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: db
+      user: dbt_user
+      password: dbt_pass
+      dbname: dbt_demo
+      schema: public
+      port: 5432

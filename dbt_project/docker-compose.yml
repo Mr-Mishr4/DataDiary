@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:14
+    environment:
+      POSTGRES_USER: dbt_user
+      POSTGRES_PASSWORD: dbt_pass
+      POSTGRES_DB: dbt_demo
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  dbt:
+    build: .
+    volumes:
+      - ./dbt:/app/dbt
+    depends_on:
+      - db
+    stdin_open: true
+    tty: true
+
+volumes:
+  pgdata:
